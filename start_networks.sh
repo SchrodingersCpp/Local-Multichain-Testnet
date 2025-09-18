@@ -31,7 +31,7 @@ for network_name in "${!network_configs[@]}"; do
 done
 
 # Wait for all Anvil instances to start and initialize.
-echo -e "Waiting for networks to become ready..."
+echo "Waiting for networks to become ready..."
 sleep 5  # seconds.
 
 # Deploy contracts to each network.
