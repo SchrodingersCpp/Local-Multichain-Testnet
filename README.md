@@ -41,9 +41,9 @@ const Token = await ethers.getContractFactory('MyERC20');
 
 **Note:** To make sure everything is working, the current version of `deployTokens.js` mints random amount of tokens to all test accounts and sends random amount of native tokens from the deployer to all test accounts.
 
-**6.** Add or edit chain tokens. E.g. `deploySomeChainTokens.js`, where `SomeChain` (case-insensitive) is from `start_networks.sh` `network_configs` array:
+**6.** Add or edit chain tokens. E.g. `deployChainTokens.js`, where `Chain` (the first letter is in the upper case, the rest are in the lower case) is from `start_networks.sh` `network_configs` array:
 ```
-network_configs["${pref}somechain"]="--port 8558 --chain-id 1012345"
+network_configs["${pref}chain"]="--port 8558 --chain-id 1012345"
 ```
 
 **Note:** The filename should start with `deploy` and end with `Tokens.js`.

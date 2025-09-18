@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # Define networks and their configurations in associative arrays.
 pref="localhost_"
 declare -A network_configs
@@ -37,7 +39,7 @@ for network_name in "${!network_configs[@]}"; do
   echo -e "\nDeploying contracts to $network_name..."
 
   fname=${network_name#$pref}
-  script="./scripts/deploy${fname,,}Tokens.js"
+  script="./scripts/deploy${fname^}Tokens.js"
   logfile="./logs/tokens_$network_name.log"
   npx hardhat run "$script" --network "$network_name" | tee "$logfile"
 
