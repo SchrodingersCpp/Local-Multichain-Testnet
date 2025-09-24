@@ -1,6 +1,6 @@
-import hre from 'hardhat';
+import { network } from 'hardhat';
 
-const { ethers } = hre;
+const { ethers } = await network.connect();
 
 export async function deployTokens(nativeToken, tokenData) {
   const [deployer, ...users] = await ethers.getSigners();
@@ -49,10 +49,13 @@ export async function deployTokens(nativeToken, tokenData) {
     userBalances[deployer.address][symbol] = ethers.formatUnits(balance, dec);
   }
 
-  for (const user in userBalances) {
-    console.log(`${user}:`);
-    for (const token in userBalances[user]) {
-      console.log(`\t${userBalances[user][token]} ${token}`);
-    }
-  }
+  Object.entries(userBalances).forEach(([user, tokens], index) => {
+    console.log(`${index}. ${user}:`);
+    Object.entries(tokens).forEach(([token, balance]) => {
+      const amount = new Intl.NumberFormat('en-US', {
+        maximumFractionDigits: 18,
+      }).format(balance);
+      console.log(`\t${amount} ${token}`);
+    });
+  });
 }

@@ -1,6 +1,6 @@
-import hre from 'hardhat';
+import { network } from 'hardhat';
 
-const { ethers } = hre;
+const { ethers } = await network.connect();
 
 export async function deployContract(contractName) {
   const [deployer] = await ethers.getSigners();
